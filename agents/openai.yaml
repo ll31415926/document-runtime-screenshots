@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Runtime Screenshots"
+  short_description: "Capture safe app screenshots for docs"
+  default_prompt: "Use $document-runtime-screenshots to capture real app screenshots and embed them in the README."
