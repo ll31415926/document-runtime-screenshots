@@ -164,74 +164,7 @@ Web screenshots are driven by a JSON manifest that defines target URLs, default 
 
 <br/>
 
-## 📊 Usage Examples
 
-### What the AI Does Automatically
-
-When you say "add app screenshots to the README", the AI completes all steps automatically:
-
-**1. Web Application Screenshots**
-
-```bash
-# AI discovers the run command and starts the app
-npm run dev &
-
-# AI generates the manifest and captures screenshots
-node ~/.codex/skills/document-runtime-screenshots/scripts/capture-web-screenshots.mjs \
-  --manifest screenshot-manifest.json
-
-# AI embeds screenshots into the document
-python ~/.codex/skills/document-runtime-screenshots/scripts/insert-markdown-images.py README.md \
-  --manifest docs/assets/screenshots/screenshots-manifest.json \
-  --position after-h1
-```
-
-**2. Desktop Application Screenshots (Windows)**
-
-```bash
-# AI lists windows, confirms the target, then captures
-powershell -ExecutionPolicy Bypass -File ~/.codex/skills/document-runtime-screenshots/scripts/capture-windows-window.ps1 -List
-
-powershell -ExecutionPolicy Bypass -File ~/.codex/skills/document-runtime-screenshots/scripts/capture-windows-window.ps1 \
-  -Hwnd 0x5B0C68 -Out docs/assets/screenshots/main-window.png -ConfirmedTarget
-```
-
-**3. Screenshots with Privacy Redaction**
-
-The AI automatically configures `redactSelectors` in the manifest to mask sensitive elements:
-
-```json
-{
-  "defaults": {
-    "redactSelectors": ["[data-sensitive]", ".api-key", ".token"]
-  },
-  "shots": [
-    {
-      "name": "profile-page",
-      "path": "/profile",
-      "alt": "User profile page",
-      "redactSelectors": [".email", ".phone", "[data-private]"]
-    }
-  ]
-}
-```
-
-### Result in Your Documentation
-
-After the AI finishes, your document will contain marker-block-managed screenshots:
-
-```markdown
-<!-- runtime-screenshots:start -->
-## Screenshots
-
-![Dashboard overview with project health metrics](docs/assets/screenshots/dashboard-overview.png)
-
-<!-- runtime-screenshots:end -->
-```
-
-When you request screenshots again, the marker block is replaced rather than appended — no duplicates.
-
-<br/>
 
 ## 🔧 Technical Details
 
